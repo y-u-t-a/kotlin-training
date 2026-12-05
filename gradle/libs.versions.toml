@@ -1,6 +1,6 @@
 [versions]
-jdk = "17"
-kotlin = "2.0.21"
+jdk = "25"
+kotlin = "2.5.0"
 kotlinx-serialization = "1.8.0"
 jackson = "2.14.2"
 
