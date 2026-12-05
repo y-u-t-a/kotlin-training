@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm")
+    alias(libs.plugins.kotlin.jvm)
     application
 }
 
@@ -8,9 +8,9 @@ repositories {
 }
 
 dependencies {
-    implementation(platform(kotlin("bom")))
+    implementation(platform(libs.kotlin.bom))
 
-    testImplementation(kotlin("test"))
+    testImplementation(libs.kotlin.test)
 }
 
 application {
