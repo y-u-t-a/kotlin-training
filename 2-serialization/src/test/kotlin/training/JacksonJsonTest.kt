@@ -1,9 +1,8 @@
 package training
 
 import com.fasterxml.jackson.annotation.JsonIgnore
-import com.fasterxml.jackson.databind.DeserializationFeature
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import org.junit.jupiter.api.DisplayName
+import tools.jackson.module.kotlin.jacksonMapperBuilder
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -13,11 +12,7 @@ import kotlin.test.assertEquals
  * [Docs](https://github.com/FasterXML/jackson-docs)
  */
 class JacksonJsonTest {
-    private val objectMapper = jacksonObjectMapper()
-        .configure(
-            DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,
-            false
-        )
+    private val objectMapper = jacksonMapperBuilder().build()
 
     @Test
     fun deserializeJson() {
@@ -38,8 +33,8 @@ class JacksonJsonTest {
         // JsonString を JsonNode に変換
         val json = objectMapper.readTree(jsonString)
         assertEquals(sampleObject1.id, json.get("id").asInt())
-        assertEquals(sampleObject1.name, json.get("name").asText())
-        assertEquals(sampleObject1.brand.name, json.get("brand").get("name").asText())
+        assertEquals(sampleObject1.name, json.get("name").asString())
+        assertEquals(sampleObject1.brand.name, json.get("brand").get("name").asString())
     }
 
     @Test
@@ -63,7 +58,7 @@ class JacksonJsonTest {
                 }
             }
         }
-        assertEquals("aaa", json.get("name").asText())
+        assertEquals("aaa", json.get("name").asString())
         assertEquals(20, json.get("age").asInt())
         assertEquals((0..9).toList(), json.get("num").asIterable().map { it.asInt() })
     }

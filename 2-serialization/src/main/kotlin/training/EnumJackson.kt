@@ -1,14 +1,13 @@
 package training
 
-import com.fasterxml.jackson.core.JsonGenerator
-import com.fasterxml.jackson.core.JsonParser
-import com.fasterxml.jackson.databind.DeserializationContext
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.SerializerProvider
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import com.fasterxml.jackson.databind.annotation.JsonSerialize
-import com.fasterxml.jackson.databind.deser.std.StdDeserializer
-import com.fasterxml.jackson.databind.ser.std.StdSerializer
+import tools.jackson.core.JsonGenerator
+import tools.jackson.core.JsonParser
+import tools.jackson.databind.DeserializationContext
+import tools.jackson.databind.SerializationContext
+import tools.jackson.databind.annotation.JsonDeserialize
+import tools.jackson.databind.annotation.JsonSerialize
+import tools.jackson.databind.deser.std.StdDeserializer
+import tools.jackson.databind.ser.std.StdSerializer
 
 @JsonDeserialize(using = DeserializableEnumJacksonDeserializer::class)
 @JsonSerialize(using = DeserializableEnumJacksonSerializer::class)
@@ -31,7 +30,7 @@ object DeserializableEnumJacksonSerializer : StdSerializer<DeserializableEnumJac
     override fun serialize(
         value: DeserializableEnumJackson?,
         gen: JsonGenerator?,
-        provider: SerializerProvider?
+        ctx: SerializationContext?
     ) {
         gen?.writeString(value?.code)
     }
@@ -40,10 +39,10 @@ object DeserializableEnumJacksonSerializer : StdSerializer<DeserializableEnumJac
 object DeserializableEnumJacksonDeserializer : StdDeserializer<DeserializableEnumJackson>(DeserializableEnumJackson::class.java) {
     override fun deserialize(
         p: JsonParser?,
-        ctxt: DeserializationContext?
+        ctx: DeserializationContext?
     ): DeserializableEnumJackson {
-        val jsonNode = p?.codec?.readTree<JsonNode>(p)
-        val code = jsonNode?.asText() ?: ""
+        val jsonNode = ctx?.readTree(p)
+        val code = jsonNode?.asString() ?: ""
         return DeserializableEnumJackson.fromCode(code)
     }
 }
