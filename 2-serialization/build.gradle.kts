@@ -16,6 +16,10 @@ dependencies {
     testImplementation(libs.kotlin.test)
 }
 
+kotlin {
+    jvmToolchain(17)
+}
+
 application {
     mainClass.set("training.MainKt")
 }
